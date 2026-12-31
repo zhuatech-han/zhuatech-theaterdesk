@@ -1,0 +1,804 @@
+/* 知华科技（上海如静知华信息科技有限公司） · https://www.zhuatech.cn/ · 商业授权微信 zhuatech / zhuatech2 */
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f5f7fa;
+  color: #162c41;
+  font:
+    14px/1.55 -apple-system,
+    BlinkMacSystemFont,
+    "PingFang SC",
+    "Microsoft Yahei",
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: 24px;
+}
+h2 {
+  font-size: 17px;
+}
+strong {
+  font-size: 20px;
+}
+b,
+strong,
+h1,
+h2 {
+  font-weight: 600;
+}
+p {
+  margin: 4px 0;
+}
+small {
+  font-size: 14px;
+  font-weight: 400;
+}
+.wrap {
+  width: min(1140px, 94%);
+  margin: auto;
+}
+.row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.stack {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.push {
+  flex: 1;
+}
+header {
+  background: white;
+  border-bottom: 1px solid #dde4ea;
+}
+header .wrap {
+  min-height: 64px;
+}
+.brand {
+  color: #134875;
+  font-weight: 600;
+  font-size: 18px;
+  gap: 8px;
+}
+.brand img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+header b {
+  border-left: 1px solid #ccd5df;
+  padding-left: 12px;
+}
+nav.row {
+  gap: 20px;
+}
+nav a {
+  padding: 12px 0;
+  color: #354e63;
+}
+a,
+.blue,
+.link,
+strong {
+  color: #0061bf;
+  text-decoration: none;
+}
+.link {
+  padding: 0;
+  background: none;
+  border: 0;
+  min-height: 32px;
+}
+.good,
+[role="status"] {
+  color: #087054;
+}
+.warn,
+[role="alert"] {
+  color: #ac3c15;
+}
+.muted,
+article span,
+small,
+.detail p,
+.brief span {
+  color: #516577;
+}
+input,
+button,
+select {
+  font: inherit;
+  border: 1px solid #bdccd9;
+  border-radius: 4px;
+  background: white;
+  color: inherit;
+  min-height: 40px;
+  max-width: 100%;
+  min-width: 0;
+  padding: 8px 12px;
+}
+button,
+a {
+  cursor: pointer;
+  transition:
+    background-color 0.14s ease,
+    color 0.14s ease;
+}
+button:hover,
+a:hover {
+  color: #0055ae;
+  border-color: #0061bf;
+}
+.primary {
+  color: white;
+  background: #0064c8;
+  border-color: #0064c8;
+  padding-inline: 20px;
+}
+.primary:hover {
+  background: #004f9f;
+  color: white;
+}
+button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 2px solid #276fc6;
+  outline-offset: 2px;
+}
+nav {
+  margin-left: auto;
+}
+.between,
+.record.row {
+  justify-content: space-between;
+}
+main.wrap {
+  padding: 28px 0 52px;
+  overflow-wrap: anywhere;
+}
+.heading {
+  margin-bottom: 20px;
+}
+.primary:is(a),
+.file {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 4px;
+  min-height: 40px;
+  cursor: pointer;
+}
+.file {
+  position: relative;
+  border: 1px solid #b0c6dc;
+  padding-inline: 12px;
+  background: white;
+  overflow: hidden;
+}
+.file input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  width: 100%;
+}
+.file:focus-within {
+  outline: 2px solid #0064c8;
+}
+label input:not([type="checkbox"]),
+label select {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+}
+input[type="checkbox"] {
+  min-height: 0;
+  accent-color: #0064c8;
+  margin: 0 4px 0 0;
+}
+.booking {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 24px;
+  max-width: 1040px;
+  margin: auto;
+  align-items: start;
+}
+aside,
+.application,
+.sign,
+.check,
+.ticket,
+.records,
+.panel {
+  background: white;
+  border-radius: 8px;
+  border: 1px solid #dbe3ed;
+  min-width: 0;
+}
+aside {
+  overflow: hidden;
+}
+.agenda {
+  background: #e9f2fc;
+  padding: 20px;
+}
+.agenda svg {
+  width: calc(100% + 40px);
+  display: block;
+  margin: 0 -20px 16px;
+}
+.agenda h1 {
+  font-size: 21px;
+}
+.aside-info {
+  padding: 20px;
+}
+.aside-info p:not(:first-child) {
+  margin-top: 20px;
+}
+.aside-info p:last-child {
+  border-top: 1px solid #dbe3ed;
+  padding-top: 16px;
+  color: #516577;
+}
+.application,
+.panel {
+  padding: 24px 28px;
+}
+.application h2 {
+  border-top: 1px solid #e0e6ec;
+  padding-top: 16px;
+}
+small {
+  display: block;
+  font-size: 12px;
+}
+.selected small {
+  color: #005cb8;
+}
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.companion input {
+  flex: 1;
+}
+.companion {
+  margin-bottom: 8px;
+}
+.consent {
+  font-size: 13px;
+  color: #4a6177;
+}
+.application > .row:last-of-type {
+  border-top: 1px solid #dde4ea;
+  padding-top: 16px;
+}
+.sign {
+  max-width: 380px;
+  margin: 8vh auto;
+  padding: 32px;
+}
+.check {
+  padding: 20px;
+  margin-bottom: 20px;
+}
+.check b {
+  font-size: 17px;
+}
+.check input:not([type="file"]) {
+  flex: 1;
+  max-width: 380px;
+}
+.check > div {
+  margin-right: 16px;
+}
+.check small {
+  color: #087054;
+  font-size: 14px;
+}
+.tools input[type="search"] {
+  width: 300px;
+}
+.tabs {
+  margin: 16px 0;
+  gap: 4px;
+}
+.tabs button {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+.tabs .chosen,
+nav .chosen {
+  color: #005bb9;
+  font-weight: 600;
+  box-shadow: inset 0 -2px #0064c8;
+}
+.record {
+  padding: 16px 20px;
+}
+.record + .record {
+  border-top: 1px solid #dfe5ec;
+}
+.record:hover {
+  background: #f8fbfe;
+}
+.record .details {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr 1.12fr 1fr;
+  align-items: center;
+  gap: 12px;
+}
+.controls {
+  grid-column: 4;
+  justify-content: end;
+  grid-row: 1;
+}
+.top {
+  margin-bottom: 12px;
+}
+.state {
+  font-size: 13px;
+  background: #edf2f6;
+  color: #475f74;
+  border-radius: 4px;
+  padding: 4px 8px;
+}
+.pending {
+  background: #fff3da;
+  color: #825200;
+}
+.approved {
+  background: #e6f2ff;
+  color: #005db9;
+}
+.inside {
+  background: #def5ee;
+  color: #07654f;
+}
+.details p,
+.details h2 span {
+  font-size: 14px;
+  color: #506477;
+  font-weight: 400;
+}
+.passes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 328px), 1fr));
+  gap: 16px;
+  align-items: start;
+}
+.ticket {
+  max-width: 480px;
+  width: 100%;
+  margin: auto;
+  padding: 20px;
+}
+.ticket .top,
+.bottom {
+  justify-content: space-between;
+}
+.ticket .top {
+  border-bottom: 1px dashed #c4d2dd;
+  padding-bottom: 16px;
+}
+.qr {
+  text-align: center;
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid #dbe3ed;
+}
+.qr canvas,
+.qr strong {
+  display: block;
+  margin: auto;
+}
+.qr strong {
+  letter-spacing: 2px;
+}
+.ticket .details > div + div,
+.bottom {
+  margin-top: 16px;
+}
+.empty {
+  padding: 52px 8px;
+  text-align: center;
+}
+.records:empty {
+  display: none;
+}
+dialog {
+  padding: 24px;
+  color: inherit;
+  border: 0;
+  border-radius: 8px;
+  max-height: 94dvh;
+  width: min(440px, 94vw);
+}
+dialog::backdrop {
+  background: #0d263f66;
+}
+.summary {
+  background: #f1f6fc;
+  padding: 16px;
+  overflow-wrap: anywhere;
+}
+main > [role] {
+  margin-bottom: 16px;
+}
+@media (max-width: 960px) {
+  .booking {
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 16px;
+  }
+  .application {
+    padding: 20px;
+  }
+
+  .record .details {
+    grid-template-columns: 1fr 1fr;
+  }
+  .controls {
+    grid-row: auto;
+    grid-column: auto;
+    justify-content: start;
+  }
+}
+@media (max-width: 760px) {
+  .wrap {
+    width: 92%;
+  }
+  header .wrap {
+    padding-top: 12px;
+    gap: 8px;
+  }
+  nav.row {
+    width: 100%;
+    font-size: 13px;
+    gap: 12px;
+  }
+  nav a {
+    padding: 8px 0;
+  }
+  main.wrap {
+    padding-top: 16px;
+  }
+  .booking {
+    display: block;
+  }
+  .aside-info {
+    padding: 16px;
+  }
+  .agenda {
+    position: relative;
+    padding: 16px;
+  }
+
+  .agenda h1,
+  h1 {
+    font-size: 20px;
+  }
+  .agenda p {
+    font-size: 13px;
+  }
+  .application {
+    padding: 16px;
+    margin-top: 12px;
+  }
+
+  .pair {
+    gap: 12px;
+  }
+  .pair input {
+    padding: 8px;
+  }
+  .check {
+    padding: 16px;
+    gap: 8px;
+  }
+  .check > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    margin: 0;
+  }
+  .check input:not([type="file"]) {
+    flex-basis: 100%;
+    max-width: none;
+  }
+  .record {
+    padding: 16px;
+  }
+  .tabs button {
+    font-size: 13px;
+    padding-inline: 8px;
+  }
+  .record .details {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .panel {
+    padding: 16px;
+  }
+  .heading {
+    gap: 8px;
+  }
+  .heading .row {
+    gap: 8px;
+  }
+  .primary {
+    padding-inline: 16px;
+  }
+  .consent {
+    line-height: 1.65;
+  }
+
+  .details {
+    gap: 8px;
+  }
+  .controls:empty {
+    display: none;
+  }
+  dialog {
+    padding: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  a,
+  button {
+    transition: none;
+  }
+}
+
+header nav a:not(.chosen) {
+  color: #354e63;
+}
+main.wrap a.primary,
+main.wrap a.primary:hover {
+  color: #fff;
+}
+@media (max-width: 760px) {
+  .consent {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+  }
+  .consent input {
+    flex-shrink: 0;
+  }
+  .check input[type="text"] {
+    width: 100%;
+  }
+  .details .controls {
+    gap: 8px;
+  }
+}
+
+.panel.program {
+  padding: 0;
+  overflow: hidden;
+}
+.session {
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr) 152px 92px;
+  gap: 24px;
+  align-items: center;
+  padding: 24px 28px;
+  color: #162c41;
+}
+.session + .session {
+  border-top: 1px solid #dde4ea;
+}
+.session:hover {
+  background: #f8fbff;
+}
+.session:focus-visible {
+  outline-offset: -3px;
+}
+.calendar {
+  border: 1px solid #cbd8e6;
+  border-radius: 8px;
+  text-align: center;
+  overflow: hidden;
+  padding-bottom: 8px;
+}
+.calendar span {
+  display: block;
+  background: #185c9f;
+  color: white;
+  padding: 4px;
+}
+.calendar b {
+  display: block;
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.3;
+  margin-top: 4px;
+}
+.session h2 {
+  font-size: 20px;
+  margin: 4px 0;
+}
+.session small {
+  font-size: 13px;
+}
+.capacity progress {
+  display: block;
+  width: 100%;
+  height: 8px;
+  accent-color: #146abe;
+  margin: 8px 0;
+}
+.go {
+  color: #005bb9;
+  font-weight: 600;
+  text-align: right;
+}
+.editor {
+  margin: auto;
+  max-width: 832px;
+}
+.agenda h1 {
+  margin: 8px 0;
+}
+.details .fee {
+  color: #805200;
+}
+.held {
+  background: #fff4da;
+  color: #79510c;
+}
+.tools select {
+  max-width: min(300px, 100%);
+}
+@media (max-width: 760px) {
+  .session {
+    grid-template-columns: 56px minmax(0, 1fr);
+    gap: 12px 16px;
+    padding: 16px;
+  }
+  .session h2 {
+    font-size: 17px;
+  }
+  .calendar b {
+    font-size: 24px;
+  }
+  .capacity {
+    grid-column: 2;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .capacity progress {
+    display: none;
+  }
+  .go {
+    grid-column: 2;
+    text-align: left;
+  }
+  .aside-info p:not(:first-child) {
+    margin-top: 8px;
+  }
+  .aside-info p:last-child {
+    padding-top: 8px;
+  }
+  .editor .pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  input[type="datetime-local"] {
+    min-width: 0;
+    max-width: 100%;
+  }
+  nav.row {
+    gap: 8px 12px;
+  }
+}
+
+.program a.session,
+.program a.session:visited,
+.program .session h2 {
+  color: #162c41;
+}
+.program .session p {
+  color: #354e63;
+  font-size: 14px;
+}
+.program .session .capacity b {
+  color: #005bb9;
+}
+.program .session:hover h2 {
+  color: #005bb9;
+}
+.program progress {
+  -webkit-appearance: none;
+  appearance: none;
+  background: #e8eef4;
+  border: 0;
+  border-radius: 4px;
+  height: 4px;
+  overflow: hidden;
+}
+.program progress::-webkit-progress-bar {
+  background: #e8eef4;
+}
+.program progress::-webkit-progress-value {
+  background: #1269be;
+}
+.program progress::-moz-progress-bar {
+  background: #1269be;
+}
+@media (max-width: 760px) {
+  .program a.session {
+    align-items: start;
+    gap: 8px 12px;
+  }
+  .program .session > div:nth-child(2) small:last-child {
+    display: none;
+  }
+  .program .session .go {
+    display: none;
+  }
+  .program .session .capacity {
+    grid-column: 2;
+  }
+}
+
+.ticket .details .seatnames,
+.record .seatnames,
+.summary .seatnames {
+  font-weight: 600;
+  color: #0056a9;
+  font-size: 16px;
+}
+.ticket .details .seatnames {
+  padding-top: 12px;
+  border-top: 1px dashed #b6c5d6;
+  margin-top: 12px;
+}
+@media (max-width: 760px) {
+  .booking .aside-info {
+    display: none;
+  }
+  .booking .agenda {
+    padding: 12px 16px;
+  }
+  .booking .agenda h1 {
+    margin: 4px 0;
+  }
+  .booking .application {
+    gap: 12px;
+    padding: 12px;
+  }
+}
+
+.mobileInfo {
+  display: none;
+}
+@media (max-width: 760px) {
+  .mobileInfo {
+    display: block;
+    padding: 12px 16px;
+  }
+  .mobileInfo summary {
+    cursor: pointer;
+    color: #125590;
+  }
+}
