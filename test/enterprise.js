@@ -229,7 +229,7 @@ try {
       .locator('.session h2')
       .first()
       .evaluate((el) => getComputedStyle(el).color),
-    'rgb(22, 44, 65)',
+    'rgb(51, 51, 51)',
   )
   await shot(guest, 'apply')
   await guest.setViewportSize({ width: 390, height: 850 })

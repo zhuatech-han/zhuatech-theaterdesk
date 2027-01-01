@@ -380,14 +380,24 @@ async function save() {
     }[data.op];
   });
 }
+const navigationOpen = ref(false);
 </script>
 <template>
-  <header>
+  <header @keydown.esc="navigationOpen = false" @click="navigationOpen = false">
     <div class="wrap row">
+      <button
+        class="menu-toggle"
+        aria-controls="product-menu"
+        aria-label="导航菜单"
+        :aria-expanded="navigationOpen"
+        @click.stop="navigationOpen = !navigationOpen"
+      >
+        <i class="next-icon next-icon-menu next-medium" aria-hidden="true"></i>
+      </button>
       <a href="#apply" class="brand row"
         ><img :src="'/brand/logo.jpg'" alt="" />知华科技</a
       ><b>剧场票务</b>
-      <nav class="row">
+      <nav id="product-menu" class="row" :class="{ open: navigationOpen }">
         <a
           v-for="(label, k) in {
             apply: '演出场次',
@@ -416,6 +426,7 @@ async function save() {
         </button>
       </nav>
     </div>
+    <div v-if="navigationOpen" class="menu-shade"></div>
   </header>
   <main class="wrap">
     <div
@@ -736,7 +747,7 @@ async function save() {
               请在 {{ when(t.until) }} 前到窗口付款
             </p>
             <div v-if="!staff && t.pass" class="qr">
-              <QrcodeVue :value="t.pass" :size="172" level="M" :margin="4" />
+              <QrcodeVue :value="t.pass" :size="174" level="M" :margin="4" />
               <strong>{{ t.pass }}</strong>
               <p>{{ t.venue }}</p>
               <small>{{ s.site.notice }}</small>

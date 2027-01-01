@@ -2,7 +2,7 @@
 
 # TheaterDesk · 知华剧场选座票务系统
 
-[知华科技（上海如静知华信息科技有限公司）](https://www.zhuatech.cn/) · v1.0.0 · Spring Boot 4、Vue 3、MySQL 8.4
+[知华科技（上海如静知华信息科技有限公司）](https://www.zhuatech.cn/) · v1.1.0 · Spring Boot 4、Vue 3、MySQL 8.4
 
 观众在手机上选场次、挑座位、查电子票。剧场可分区定价，保留工作席，在窗口售票、登记线下收退款，用一张票核验同单观众。
 
@@ -67,6 +67,14 @@
 
 ![员工账号](docs/images/accounts.png)
 
+按姓名、账号或状态查找员工。查看详情、修改资料后，列表保留原筛选和页码。
+
+![员工详情](docs/images/staff-detail.png)
+
+![编辑员工](docs/images/staff-edit.png)
+
+<img src="docs/images/staff-phone.png" width="224" alt="手机员工列表"> <img src="docs/images/staff-view.png" width="224" alt="手机详情"> <img src="docs/images/staff-form.png" width="224" alt="手机编辑">
+
 #### 角色权限
 
 ![角色权限](docs/images/roles.png)
@@ -125,6 +133,7 @@ npx playwright install chromium
 WEB_PORT=15532 node scripts/init-env.js .env.qa
 docker compose -p theaterdeskqa --env-file .env.qa up -d --build --wait --wait-timeout 180
 CHANNEL=chromium QUEUE_TEST_ENV=.env.qa npm run test:enterprise
+CHANNEL=chromium QUEUE_TEST_ENV=.env.qa node test/console.js
 docker compose -p theaterdeskqa --env-file .env.qa stop
 ```
 

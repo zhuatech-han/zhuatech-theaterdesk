@@ -2,7 +2,7 @@
 
 # TheaterDesk · Reserved seating and theater ticketing
 
-[ZhiHua Technology (Shanghai Rujing Zhihua Information Technology Co., Ltd.)](https://www.zhuatech.cn/) · v1.0.0 · Spring Boot 4, Vue 3 and MySQL 8.4
+[ZhiHua Technology (Shanghai Rujing Zhihua Information Technology Co., Ltd.)](https://www.zhuatech.cn/) · v1.1.0 · Spring Boot 4, Vue 3 and MySQL 8.4
 
 Publish performances, sell numbered seats at the box office or accept reservations on mobile. The desk records offline payments and refunds. One QR ticket admits everyone on the same order.
 
@@ -67,6 +67,14 @@ Filter by performance date, show ID, team and status. The CSV contains aggregate
 
 ![Staff accounts](docs/images/accounts.png)
 
+Search by name or account and filter by status. View or edit an employee without losing your place in the list.
+
+![Employee details](docs/images/staff-detail.png)
+
+![Edit employee](docs/images/staff-edit.png)
+
+<img src="docs/images/staff-phone.png" width="224" alt="Staff list"> <img src="docs/images/staff-view.png" width="224" alt="Details"> <img src="docs/images/staff-form.png" width="224" alt="Edit">
+
 #### Roles
 
 ![Roles](docs/images/roles.png)
@@ -125,6 +133,7 @@ npx playwright install chromium
 WEB_PORT=15532 node scripts/init-env.js .env.qa
 docker compose -p theaterdeskqa --env-file .env.qa up -d --build --wait --wait-timeout 180
 CHANNEL=chromium QUEUE_TEST_ENV=.env.qa npm run test:enterprise
+CHANNEL=chromium QUEUE_TEST_ENV=.env.qa node test/console.js
 docker compose -p theaterdeskqa --env-file .env.qa stop
 ```
 
